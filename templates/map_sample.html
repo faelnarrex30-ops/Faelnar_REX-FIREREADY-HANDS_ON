@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<section class="section"><a href="/" class="muted">← Home</a><div class="section-head"><div><span class="eyebrow">DEMONSTRATION · FICTIONAL DATA</span><h1>Evacuation map: how it works</h1></div><span class="tag warn">SAMPLE – not a real building</span></div>
+<p>This page shows how a boarding house's <b>approved</b> evacuation plan appears to students. The building below is invented for demonstration. Real plans are only shown on a guide after the owner's consent and a building representative's review.</p>
+{% set evac_status = 'sample' %}{% include '_evac.html' %}
+</section>{% endblock %}

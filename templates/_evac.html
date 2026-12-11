@@ -1,0 +1,27 @@
+{# Evacuation guide. Needs: plan (validated), reminders, evac_status ('verified' or 'sample'), optional evac_reviewer. #}
+<section class="panel evac" id="evacGuide" aria-labelledby="evacTitle">
+  <span class="eyebrow">EMERGENCY EVACUATION GUIDE</span>
+  <h2 id="evacTitle">Where to go if there is a fire</h2>
+  {% if evac_status == 'sample' or plan.sample %}
+  <div class="alert danger evac-banner"><b>SAMPLE LAYOUT – fictional, not a real building.</b> {{ plan.note or 'For demonstration only. Do not use it in an emergency.' }} In a real building, follow posted signs and the caretaker's instructions.</div>
+  {% else %}
+  <div class="alert evac-banner"><b>Approved plan for this building.</b> Reviewed by {{ evac_reviewer or 'a building representative' }}. Learn it <b>before</b> an emergency. During a fire, follow posted signs, the caretaker and responders. This is not a BFP-certified or live routing service.</div>
+  {% endif %}
+  <div id="evacApp" class="evac-app" hidden></div>
+  <div id="evacText" class="evac-text">
+    {% if plan.title %}<p><b>{{ plan.title }}</b></p>{% endif %}
+    {% for s in plan.starts %}
+    <h3>From: {{ s.label }}</h3>
+    {% for r in plan.routes if r.start == s.id %}
+    <p><b>{{ 'Main route' if r.kind == 'primary' else 'Alternative route (if the main route is blocked)' }}:</b> {{ r.label }}</p>
+    <ol>{% for st in r.steps %}<li>{{ st.text }}</li>{% endfor %}</ol>
+    {% endfor %}{% endfor %}
+    <h3>Safety equipment on the plan</h3>
+    <ul>{% for m in plan.markers %}<li>{{ m.label }}</li>{% endfor %}</ul>
+    <h3>Safety reminders</h3>
+    <ul>{% for r in reminders %}<li>{{ r }}</li>{% endfor %}</ul>
+  </div>
+</section>
+<script type="application/json" id="evacData">{{ {"plan": plan, "reminders": reminders, "sample": (evac_status == 'sample' or plan.sample)}|tojson }}</script>
+<script src="/static/evac-map.js"></script>
+<script>window.FREvac && window.FREvac.mountFromPage();</script>
